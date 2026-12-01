@@ -1,69 +1,94 @@
+
+import Link from "next/link";
 import Image from "next/image";
-import styles from "./page.module.css";
+import styles from "./home.module.css";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
+    <section className={styles.container}>
+      <div className={styles.content}>
+        <span className={styles.tag}>
+          <span className={styles.dot}></span>
+          WELCOME TO MY PORTFOLIO
+        </span>
+
+        <h1 className={styles.heading}>
+          Hi, I'm
+          <br />
+          <span className={styles.name}>Sandeep R.</span>
+        </h1>
+
+        <h2 className={styles.role}>
+          Associate Software Engineer
+        </h2>
+
+        <p className={styles.specialization}>
+          Frontend Development <span>|</span> Full Stack Java Development
+        </p>
+
+        <p className={styles.description}>
+          I build modern, responsive and user-friendly web
+          applications. Currently working on frontend development
+          with React and Next.js, while expanding my knowledge
+          of backend development using Java and Spring Boot.
+        </p>
+
+        <div className={styles.buttons}>
+          <Link href="/projects" className={styles.primaryButton}>
+            Explore My Projects ↗
+          </Link>
+
+          <Link href="/contact" className={styles.secondaryButton}>
+            Contact Me
+          </Link>
+
           <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/resume.pdf"
+            download="Sandeep_R_Resume.pdf"
+            className={styles.secondaryButton}
           >
+            Download Resume ↓
+          </a>
+        </div>
+
+        <div className={styles.socialLinks}>
+          <a
+            href="https://github.com/sandeepravi1"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub ↗
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/sandeep-r-126759245/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+
+      <div className={styles.imageSection}>
+        <div className={styles.imageGlow}>
+          <div className={styles.imageCircle}>
             <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/profile.png"
+              alt="Sandeep R. - Software Developer"
+              width={330}
+              height={330}
+              className={styles.profileImage}
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+
+        <div className={styles.imageCaption}>
+          <span className={styles.statusDot}></span>
+          Open to opportunities
+        </div>
+      </div>
+    </section>
   );
 }

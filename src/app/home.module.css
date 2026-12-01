@@ -1,0 +1,266 @@
+
+.container {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 70px;
+  padding: 70px 10%;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.content {
+  flex: 1.2;
+  animation: slideIn 0.8s ease;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #60a5fa;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #60a5fa;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #60a5fa;
+}
+
+.heading {
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.15;
+  margin-bottom: 18px;
+  font-weight: 800;
+}
+
+.name {
+  color: #60a5fa;
+}
+
+.role {
+  font-size: 26px;
+  color: #e2e8f0;
+  margin-bottom: 12px;
+}
+
+.specialization {
+  color: #60a5fa;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.specialization span {
+  color: #64748b;
+  padding: 0 5px;
+}
+
+.description {
+  color: #94a3b8;
+  line-height: 1.9;
+  max-width: 620px;
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+.buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 19px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.primaryButton {
+  background: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+}
+
+.primaryButton:hover {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+}
+
+.secondaryButton {
+  border: 1px solid #475569;
+  color: #e2e8f0;
+}
+
+.secondaryButton:hover {
+  border-color: #60a5fa;
+  color: #60a5fa;
+  transform: translateY(-3px);
+}
+
+.socialLinks {
+  display: flex;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.socialLinks a {
+  color: #93c5fd;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.socialLinks a:hover {
+  color: #ffffff;
+}
+
+.imageSection {
+  flex: 0.8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 1s ease;
+}
+
+.imageGlow {
+  padding: 12px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2563eb, #0b1120, #60a5fa);
+  box-shadow: 0 0 70px rgba(37, 99, 235, 0.2);
+}
+
+.imageCircle {
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background: #172337;
+  overflow: hidden;
+  border: 4px solid #0b1120;
+}
+
+.profileImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+}
+
+.imageCaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 25px;
+  padding: 11px 19px;
+  background: #111c30;
+  border: 1px solid #26364f;
+  border-radius: 30px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .container {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 55px 6%;
+    gap: 45px;
+  }
+
+  .buttons,
+  .socialLinks {
+    justify-content: center;
+  }
+
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 550px) {
+  .heading {
+    font-size: 42px;
+  }
+
+  .role {
+    font-size: 21px;
+  }
+
+  .specialization {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .imageCircle {
+    width: 250px;
+    height: 250px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+
+  .socialLinks {
+    margin-top: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .imageSection {
+    animation: none;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    transition: none;
+  }
+}
